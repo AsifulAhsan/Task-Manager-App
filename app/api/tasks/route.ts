@@ -20,7 +20,12 @@ export async function GET(req: Request) {
     const userId = await getUserIdFromRequest(req);
     if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const tasks = await Task.find({ userId }).sort({ createdAt: -1 });
+    // Sort by status (todos first), then priority (high first), then date
+const tasks = await Task.find({ userId }).sort({ 
+  status: 1,      // todo before done
+  priority: -1,    // high priority before low
+  dueDate: 1       // soonest deadlines first
+});
     return NextResponse.json(tasks);
   } catch (error) {
     return NextResponse.json({ error: "Failed to fetch tasks" }, { status: 500 });
