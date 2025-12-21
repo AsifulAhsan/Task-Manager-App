@@ -56,14 +56,14 @@ export function CreateTaskDialog({ onTaskCreated }: { onTaskCreated: () => void 
           <Plus className="mr-2 h-4 w-4" /> New Task
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[450px]">
+      <DialogContent className="sm:max-w-112.5">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold">New Task</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="grid gap-5 py-4">
           <Input name="title" placeholder="What needs to be done?" required className="text-lg font-medium border-none px-0 focus-visible:ring-0 placeholder:text-zinc-300" />
           
-          <Textarea name="description" placeholder="Add details..." className="resize-none border-zinc-100 bg-zinc-50/50 min-h-[100px]" />
+          <Textarea name="description" placeholder="Add details..." className="resize-none border-zinc-100 bg-zinc-50/50 min-h-25" />
           
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
